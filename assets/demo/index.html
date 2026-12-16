@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="assets/BayPatron-Horizontal-logo.png" type="image/png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An interactive BayPatron hospitality operations dashboard with sample restaurant data."><title>BayPatron · Operations overview</title>
+<link rel="stylesheet" href="assets/tailwind.css"><link rel="stylesheet" href="assets/dashboard.css"></head>
+<body>
+<div class="shell">
+<aside id="sidebar" aria-label="Main navigation">
+<button class="icon-button nav-close" data-action="close-menu" aria-label="Close navigation" data-icon="close"></button>
+<a class="brand" href="#overview" aria-label="BayPatron overview"><img src="assets/BayPatron-Horizontal-logo.png" alt="BayPatron"></a>
+<div class="workspace"><span class="workspace-icon" data-icon="store"></span><span><strong>Harbor House</strong><small>Restaurant workspace</small></span></div>
+<div class="nav-caption">Workspace</div><nav id="navigation"></nav>
+<div class="sidebar-bottom"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>Workspace admin</small></span><button class="icon-button" data-action="profile" aria-label="Profile details" data-icon="chevrons"></button></div>
+</aside>
+<div id="scrim" hidden></div>
+<div class="content">
+<header class="topbar"><div class="top-left"><button class="icon-button menu-toggle" data-action="menu" aria-label="Open navigation" data-icon="menu"></button><span class="breadcrumb">Workspace <span>/</span> <strong id="page-title">Overview</strong></span></div>
+<div class="top-actions"><button class="icon-button" data-action="search" aria-label="Search dashboard" data-icon="search"></button><button class="icon-button notification" data-action="notifications" aria-label="Notifications" data-icon="bell"></button><span class="divider"></span><button class="profile-button" data-action="profile" aria-label="Profile details"><span class="avatar">AM</span><span class="profile-name">Alex Morgan</span><span data-icon="down"></span></button></div></header>
+<main id="main">
+<section class="intro"><div><h1 id="heading" tabindex="-1">Operations overview</h1><p id="intro-text">Sample restaurant performance at a glance.</p></div>
+<div class="filters"><label class="select-wrap"><span data-icon="store"></span><select id="location" aria-label="Restaurant"><option>Harbor House</option><option>Bayfront Café</option></select></label>
+<label class="select-wrap"><span data-icon="calendar"></span><select id="range" aria-label="Reporting period"><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">This month</option></select></label></div></section>
+<div id="overview-content">
+<section id="kpis" class="kpis grid" aria-label="Key performance indicators"></section>
+<div class="primary-grid">
+<section class="panel revenue"><div class="panel-head"><div><h2>Revenue analytics</h2><p>Sales performance over time</p></div><div class="segments" id="periods" aria-label="Chart period"><button data-period="daily" aria-pressed="true">Daily</button><button data-period="weekly" aria-pressed="false">Weekly</button><button data-period="monthly" aria-pressed="false">Monthly</button></div></div>
+<div class="chart-summary"><strong id="chart-total">$12,840</strong><span class="trend">↗ 12.8%</span><small>vs. previous period</small></div>
+<div id="chart" class="chart" aria-label="Revenue chart"></div>
+</section>
+<section class="panel floor"><div class="panel-head"><div><h2>Floor overview</h2><p>Current table layout</p></div><span class="floor-icon" data-icon="layout"></span></div>
+<div class="floor-plan" id="floor-plan"></div><div class="legend"><span><i class="available"></i>Available</span><span><i class="occupied"></i>Occupied</span><span><i class="reserved"></i>Reserved</span><span><i class="cleaning"></i>Cleaning</span></div></section>
+</div>
+<section class="panel orders"><div class="panel-head"><div><h2>Recent orders</h2><p>Latest activity from your service floor</p></div><label class="select-wrap compact"><select id="status-filter" aria-label="Filter orders"><option value="All">All statuses</option><option>Pending</option><option>Preparing</option><option>Ready</option><option>Completed</option></select></label></div>
+<div class="table-scroll"><table><thead><tr><th>Order ID</th><th>Table</th><th>Customer</th><th>Total</th><th>Status</th><th>Time</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="order-rows"></tbody></table></div></section>
+<div class="secondary-grid"><section class="panel"><div class="panel-head"><div><h2>Upcoming reservations</h2><p>Next arrivals today</p></div></div><div id="reservations"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Popular menu items</h2><p>By items sold</p></div></div><div id="popular"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Activity feed</h2><p>Recent workspace events</p></div></div><div id="activity"></div></section></div>
+</div>
+<section id="detail-content" class="panel detail" hidden></section>
+<footer>BayPatron <span>·</span> Sample workspace</footer>
+</main></div></div>
+<div id="popover" class="popover" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" data-action="close" aria-label="Close dialog" data-icon="close"></button></div><div id="dialog-body"></div></dialog>
+<script src="assets/anime.min.js"></script><script src="assets/app.js"></script>
+</body></html>
+
+
